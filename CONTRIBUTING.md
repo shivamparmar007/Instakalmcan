@@ -1,16 +1,12 @@
-# Contributing to Instakalmcan
+# Contributing
 
-Thank you for your interest in contributing to **Instakalmcan**!
+PRs and bug reports are welcome, especially updated DexKit patterns or fallback signatures when a newer Instagram build breaks a hook.
 
-## Development Setup
+## Build check
 
-1. Install **JDK 17+** and **Android SDK Platform 35**.
-2. Clone the repository and open it in Android Studio (or build from CLI with `./gradlew assembleDebug`).
-3. Ensure `./gradlew assembleRelease` compiles cleanly with R8 minification enabled before opening a pull request.
+Before opening a PR:
 
-## Code Guidelines
-
-- Wrap every new Xposed hook and reflection call in `HookSafe.runSafe` / `HookSafe.hookMethodSafe` / `try-catch` so version mismatches degrade gracefully without crashing Instagram.
-- Do not hardcode obfuscated `X.*` symbols outside fallback constants (`V460_FALLBACK` or equivalent) — always add a corresponding DexKit query in `TargetResolver.kt`.
-- Never commit APKs, `.so` files, keystores, personal paths, or proprietary Instagram assets.
-- Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`).
+1. Build with JDK 17+ and Android SDK 35 (`./gradlew assembleRelease` with R8 enabled).
+2. Wrap new hooks and reflection calls with `HookSafe` or `try/catch` so a mismatch in a future Instagram release logs cleanly instead of crashing the app.
+3. Add a DexKit query in `TargetResolver.kt` rather than relying on hardcoded `X.*` names alone.
+4. Keep commits clean (no APKs, `.so` libs, keystores, or personal paths).

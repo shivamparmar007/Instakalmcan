@@ -1,19 +1,19 @@
-name: New Instagram Version Support
-description: Report DexKit resolution failures after an Instagram update
+name: Update Support Request
+description: A newer Instagram version broke one of the hooks
 title: "[Support]: Instagram v"
 labels: ["compatibility"]
 body:
   - type: input
     id: ig_version
     attributes:
-      label: Instagram Version & Architecture
+      label: Instagram version & ABI
       placeholder: e.g. 461.x.x.x (arm64-v8a)
     validations:
       required: true
   - type: textarea
     id: broken_hooks
     attributes:
-      label: Unresolved Targets or Broken Surfaces
-      description: Mention which surface stopped filtering (Bottom Nav, Home Feed, Explore/Search, DM Lock) and attach `[Instakalmcan]` logs.
+      label: What broke?
+      description: Which part stopped working (Bottom Nav, Feed, Explore/Search, DM swipe lock) and any `[Instakalmcan]` log lines.
     validations:
       required: true

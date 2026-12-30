@@ -1,14 +1,10 @@
-## Summary
+## What changed
 
-<!-- Describe what this PR changes and why. -->
+<!-- Short summary of the change. -->
 
-## Related Issue
+## Checks
 
-<!-- Fixes #(issue) -->
-
-## Checklist
-
-- [ ] Tested `./gradlew assembleRelease` with R8 enabled (`isMinifyEnabled = true`)
-- [ ] New hooks use `HookSafe` / `try-catch` fallbacks so updates cannot crash Instagram
-- [ ] No obfuscated `X.*` symbols hardcoded without DexKit dynamic queries
-- [ ] No APKs, keystores, or proprietary files included in the diff
+- [ ] `./gradlew assembleRelease` builds cleanly with R8 enabled
+- [ ] Hooks guard against reflection/resolution failures without crashing Instagram
+- [ ] Target discovery uses DexKit patterns (not hardcoded `X.*` names alone)
+- [ ] No APKs, keystores, or proprietary files in the diff
