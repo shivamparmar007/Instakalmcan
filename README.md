@@ -4,7 +4,7 @@
 
 # Instakalmcan
 
-**Xposed / LSPosed module that strips Reels out of Instagram everywhere except DMs, and stops DM clips from swiping to recommended videos.**
+**Android Instagram mod module (works without root or LSPosed Manager via LSPatch) that strips Reels everywhere except DMs, and stops DM clips from swiping to recommended videos.**
 
 [![Android CI](https://github.com/shivamparmar007/Instakalmcan/actions/workflows/build.yml/badge.svg)](https://github.com/shivamparmar007/Instakalmcan/actions/workflows/build.yml)
 [![Android](https://img.shields.io/badge/Android-9%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](app/build.gradle.kts)
@@ -27,24 +27,21 @@ Instead of disabling video playback entirely, Instakalmcan filters Reels out at 
 | Explore & Search | Filters Reels containers (`X.08U5`) and `"clips"` grid tiles inside `X.09W7` without breaking multi-column layout invariants. | [`ExploreSearchReelsFilterHook.kt`](app/src/main/java/com/instakalmcan/xposed/hooks/ExploreSearchReelsFilterHook.kt) |
 | Direct Messages | Lets Reels opened from DMs play normally, then locks `ViewPager2` swiping so you cannot scroll to recommended Reels. | [`DmReelsViewerHook.kt`](app/src/main/java/com/instakalmcan/xposed/hooks/DmReelsViewerHook.kt) |
 
-## Setup
+## Setup (No Root / No Manager App Required)
 
-### Rooted (LSPosed)
+`Instakalmcan` embeds directly into an Instagram APK with [LSPatch](https://github.com/JingMatrix/LSPatch), so users can install and run the patched Instagram app right away without root or LSPosed Manager on the phone:
 
-1. Grab `Instakalmcan-v1.0.0.apk` from [Releases](https://github.com/shivamparmar007/Instakalmcan/releases/latest) (or build it yourself).
-2. Install the APK, open LSPosed Manager, and enable **Instakalmcan**.
-3. Make sure **Instagram (`com.instagram.android`)** is enabled in scope.
-4. Force-stop Instagram and open it again.
-
-### Unrooted (LSPatch)
-
-You can embed the module directly into an Instagram APK with [LSPatch](https://github.com/JingMatrix/LSPatch). Pass `--injectdex` so Instagram keeps its `Ig4aAppComponentFactory`:
+1. Download `Instakalmcan-v1.0.0.apk` from [Releases](https://github.com/shivamparmar007/Instakalmcan/releases/latest) (or build it from source below) along with [LSPatch](https://github.com/JingMatrix/LSPatch).
+2. Grab your official Instagram APK (e.g. `base.apk` + `split_config.xxhdpi.apk`, or an unsplit APK).
+3. Embed `Instakalmcan` with `--injectdex` (keeps Instagram's `Ig4aAppComponentFactory` intact) and `-l 2`:
 
 ```bash
-java -jar lspatch.jar --injectdex -l 2 -m Instakalmcan.apk -o out/ base.apk split_config.xxhdpi.apk
+java -jar lspatch.jar --injectdex -l 2 -m Instakalmcan-v1.0.0.apk -o out/ base.apk split_config.xxhdpi.apk
 ```
 
-If you are cloning the app to run it alongside the Play Store version (`com.instagram.instakalmcan`), avoid recompiling `base.apk`'s `resources.arsc` with apktool on its own. Split installs store attributes like `tabBarHeight` inside `split_config.xxhdpi.apk`, and recompiling `base.apk` alone can turn those theme lookups into `@null` and crash on inflation. Replacing only `AndroidManifest.xml` and icons while leaving original resources intact avoids this.
+4. Install the generated APK(s) from `out/` (`adb install-multiple` for split APKs, or tap to install for single APKs) and open Instagram as usual.
+
+*(Tip: if you want to run it side-by-side alongside Play Store Instagram under a cloned package name like `com.instagram.instakalmcan`, replace only `AndroidManifest.xml` and icons rather than recompiling `base.apk`'s `resources.arsc` with apktool on its own. Split installs store theme dimensions like `tabBarHeight` inside `split_config.xxhdpi.apk`, and recompiling `base.apk` alone can turn those lookups into `@null` and cause an `InflateException`. If you already run a rooted Xposed environment, the same module APK also works directly with `com.instagram.android` in scope.)*
 
 ## How it handles app updates
 
@@ -100,7 +97,7 @@ APKs are output to `app/build/outputs/apk/`. Note that the cold-start DexKit sca
 
 ## Troubleshooting
 
-If a hook stops filtering after an Instagram update, clear Instagram's app cache or force-stop and reopen it so DexKit scans the new APK cleanly (`instakalmcan_targets_v2`), then check `[Instakalmcan]` in LSPosed logs.
+If a hook stops filtering after an Instagram update, clear Instagram's app cache or force-stop and reopen it so DexKit scans the new APK cleanly (`instakalmcan_targets_v2`), then check `adb logcat` for `[Instakalmcan]`.
 
 ## Disclaimer & Credits
 

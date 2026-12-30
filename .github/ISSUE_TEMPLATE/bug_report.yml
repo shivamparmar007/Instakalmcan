@@ -15,9 +15,9 @@ body:
     attributes:
       label: Setup
       options:
-        - LSPosed (Root)
-        - LSPatch (Non-Root, --injectdex)
-        - LSPatch (Non-Root, default)
+        - LSPatch (No Root / No Manager, --injectdex)
+        - LSPatch (Default)
+        - Rooted Xposed / LSPosed
         - Other
     validations:
       required: true
@@ -39,5 +39,5 @@ body:
     id: logs
     attributes:
       label: Logs (optional)
-      description: Any `[Instakalmcan]`, `DexKit`, or `AndroidRuntime` lines from logcat or LSPosed.
+      description: Any `[Instakalmcan]`, `DexKit`, or `AndroidRuntime` lines from logcat.
       render: shell
