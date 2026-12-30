@@ -1,8 +1,8 @@
 ## What changed
 
-<!-- Short summary of what this PR updates. -->
+- Briefly explain what this pull request updates or fixes.
 
-## Checks
+## How it was tested
 
-- [ ] `./gradlew assembleRelease` builds cleanly
-- [ ] No keystores or personal files in the diff
+- Phone model & Android version:
+- Screens checked (Bottom bar, Home feed, Explore/Search, DM video playback):

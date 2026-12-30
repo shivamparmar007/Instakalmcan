@@ -1,26 +1,41 @@
 name: Bug Report
-description: Report a crash or a place where Reels still show up
+description: Report a crash, missing filter, or UI glitch in Instakalmcan
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: input
     id: app_version
     attributes:
-      label: Instakalmcan Release Version
-      placeholder: e.g. v1.0.0
+      label: Instakalmcan version
+      description: You can find this on the release page or in Android App Info.
+      placeholder: "v1.0.0 (460.0.0.45.74)"
     validations:
       required: true
   - type: input
     id: device_android
     attributes:
-      label: Device & Android Version
-      placeholder: e.g. Samsung Galaxy S23, Android 15
+      label: Phone model & Android version
+      placeholder: "Samsung Galaxy S23, Android 14"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Bottom navigation bar
+        - Home feed
+        - Explore / Search
+        - Direct Messages
+        - Installing or opening the app
+        - Other
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: What happened?
-      description: Tell us what screen you were on (Home, Search, DMs, etc.) and what went wrong.
+      description: Tell us what went wrong and what steps led up to it. Screenshots are always welcome (please crop out personal info first).
+      placeholder: "Opened Search, tapped a topic..."
     validations:
       required: true
