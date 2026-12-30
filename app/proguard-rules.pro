@@ -1,0 +1,3 @@
+-keep class com.instakalmcan.xposed.** { *; }
+-dontwarn de.robv.android.xposed.**
+-keep class org.luckypray.dexkit.** { *; }

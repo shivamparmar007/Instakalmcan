@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Instakalmcan</string>
+    <string name="xposed_description">Disables Instagram Reels everywhere (bottom nav, Home Feed, Explore/Search) except Direct Messages, and locks Reels swipe scrolling when opened from DMs.</string>
+</resources>

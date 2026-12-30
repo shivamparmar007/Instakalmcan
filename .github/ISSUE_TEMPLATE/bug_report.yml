@@ -1,0 +1,46 @@
+name: Bug Report
+description: Report a crash, bypassed Reels placement, or hook failure
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please include exact app versions and `[Instakalmcan]` Xposed logs so the issue can be reproduced quickly.
+  - type: input
+    id: ig_version
+    attributes:
+      label: Instagram App Version & versionCode
+      placeholder: e.g. 460.0.0.45.74 (386614125)
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Hook Environment
+      options:
+        - LSPosed (Root)
+        - LSPatch (Non-Root, --injectdex)
+        - LSPatch (Non-Root, default)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: android_version
+    attributes:
+      label: Device & Android Version
+      placeholder: e.g. Galaxy S23, Android 15 / 17
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the crash or where Reels still appeared.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs
+      description: Paste lines containing `[Instakalmcan]`, `AndroidRuntime`, or `DexKit`.
+      render: shell

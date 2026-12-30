@@ -1,0 +1,38 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+local.properties
+
+# Android Studio / IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/
+
+# Release / Signing / Keystores (never commit keys)
+*.keystore
+*.jks
+*.idsig
+out/
+
+# Local APK reverse-engineering, Instagram split APKs & LSPatch artifacts
+ig_splits/
+ig_cloned/
+ig_presigned/
+base_work/
+xxhdpi_work/
+lspatch_out/
+lspatch_inject_out/
+tools/
+*.apk
+*.apks
+*.aab
+*.dex
+*.so
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
