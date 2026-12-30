@@ -1,10 +1,8 @@
 ## What changed
 
-<!-- Short summary of the change. -->
+<!-- Short summary of what this PR updates. -->
 
 ## Checks
 
-- [ ] `./gradlew assembleRelease` builds cleanly with R8 enabled
-- [ ] Hooks guard against reflection/resolution failures without crashing Instagram
-- [ ] Target discovery uses DexKit patterns (not hardcoded `X.*` names alone)
-- [ ] No APKs, keystores, or proprietary files in the diff
+- [ ] `./gradlew assembleRelease` builds cleanly
+- [ ] No keystores or personal files in the diff

@@ -1,43 +1,26 @@
 name: Bug Report
-description: Something crashed or Reels still showed up
+description: Report a crash or a place where Reels still show up
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: input
-    id: ig_version
+    id: app_version
     attributes:
-      label: Instagram version & versionCode
-      placeholder: e.g. 460.0.0.45.74 (386614125)
-    validations:
-      required: true
-  - type: dropdown
-    id: framework
-    attributes:
-      label: Setup
-      options:
-        - LSPatch (No Root / No Manager, --injectdex)
-        - LSPatch (Default)
-        - Rooted Xposed / LSPosed
-        - Other
+      label: Instakalmcan Release Version
+      placeholder: e.g. v1.0.0
     validations:
       required: true
   - type: input
-    id: android_version
+    id: device_android
     attributes:
-      label: Device & Android version
-      placeholder: e.g. Galaxy S23, Android 15 / 17
+      label: Device & Android Version
+      placeholder: e.g. Samsung Galaxy S23, Android 15
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
       label: What happened?
-      description: Briefly describe the crash or where Reels still appeared.
+      description: Tell us what screen you were on (Home, Search, DMs, etc.) and what went wrong.
     validations:
       required: true
-  - type: textarea
-    id: logs
-    attributes:
-      label: Logs (optional)
-      description: Any `[Instakalmcan]`, `DexKit`, or `AndroidRuntime` lines from logcat.
-      render: shell

@@ -1,0 +1,12 @@
+name: Feature / Improvement
+description: Suggest a change or improvement for Instakalmcan
+title: "[Suggestion]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Describe the change or behavior you'd like added.
+    validations:
+      required: true
